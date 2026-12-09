@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-110843-F1F6-BouthatChavezShengRemark43PathCHSIdentities",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $P_n$ be the path graph on $n$ vertices, and let $\\lambda(P_n)$ be the list of eigenvalues of its adjacency matrix, counted with multiplicity. Write $h_d$ for the complete homogeneous symmetric polynomial of degree $d$. By equations (4.1)–(4.3), $h_d(\\lambda(P_n))=\\|P_n\\|_{X,d}^d$ for the standard exponential distribution $X$. Do both equalities in Remark 4.3 hold for every $n\\ge 1$ and every even $d\\ge 2$?\n\n$$\nh_d(\\lambda(P_n)) = \\frac{2^{n+d}}{n+1}\\sum_{k=1}^{n}(-1)^{k+1}\n    \\cos^{n-1+d}\\!\\left(\\frac{\\pi k}{n+1}\\right)\n    \\sin^2\\!\\left(\\frac{\\pi k}{n+1}\\right)\n$$\n\n$$\nh_d(\\lambda(P_n)) = \\sum_{j\\in\\mathbb Z}\n    \\left[\\binom{n+d-1}{(n+1)j+d/2}\n          -\\binom{n+d-1}{(n+1)j+d/2-1}\\right].\n$$",
+          "title": "Trigonometric and bilateral binomial formulas for the CHS norm power of a path (Bouthat–Chávez–Sheng, Remark 4.3)",
+          "value": "The two expressions evaluate the path’s CHS norm to the power d from n and d alone. The trigonometric expression uses the path’s spectral angles, while the integer sum shows that the symmetric value is integral."
+        },
+        "zh": {
+          "statement": "设 $P_n$ 为有 $n$ 个顶点的路径图，$\\lambda(P_n)$ 为其邻接矩阵按重数计的特征值列表，$h_d$ 为 $d$ 次完全齐次对称多项式。对服从标准指数分布的 $X$，由式 (4.1)–(4.3) 有 $h_d(\\lambda(P_n))=\\|P_n\\|_{X,d}^d$。对任意 $n\\ge 1$ 和任意偶数 $d\\ge 2$，注记 4.3 的以下两个等式是否都成立？\n\n$$\nh_d(\\lambda(P_n)) = \\frac{2^{n+d}}{n+1}\\sum_{k=1}^{n}(-1)^{k+1}\n    \\cos^{n-1+d}\\!\\left(\\frac{\\pi k}{n+1}\\right)\n    \\sin^2\\!\\left(\\frac{\\pi k}{n+1}\\right)\n$$\n\n$$\nh_d(\\lambda(P_n)) = \\sum_{j\\in\\mathbb Z}\n    \\left[\\binom{n+d-1}{(n+1)j+d/2}\n          -\\binom{n+d-1}{(n+1)j+d/2-1}\\right].\n$$",
+          "title": "路径图完全齐次对称范数幂的三角公式与双边二项式公式（Bouthat、Chávez 与 Sheng，注记 4.3）",
+          "value": "这两个公式只用顶点数与次数即可求出路径图完全齐次对称范数的 $d$ 次幂。三角函数式使用路径图的谱角，整数求和式则给出该对称多项式值的整数性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ludovick Bouthat",
+          "Ángel Chávez",
+          "Sam Sheng"
+        ],
+        "locator": "§4.1, Remark 4.3, printed and PDF p. 18, the first display after “appears to hold for all n ≥ 1 and all even d ≥ 2”: the first line is the trigonometric sum and the second line is the sum over all integers. The identification with h_d is in equations (4.1)–(4.3), p. 17.",
+        "path": "README.md",
+        "prior_credit": "Bouthat, Chávez, and Sheng posed the two identities in Remark 4.3. TrureTuring's PathCHSNormBCSRemark43.result, recorded as Blueprint Theorem 1.4, proves the trigonometric identity through partial fractions at the Chebyshev nodes and the bilateral identity by pairing integer indices to recover the finite binomial expression of PathCHSNormClosedForm.chs_formula. Both identities hold throughout the stated range, including degree two.",
+        "revision": "e384cb17c4da4a0bdfb4e016645c0f24ac7be8d8",
+        "sha256": "2065ec15873efbff6d60f7b92eb8031454e095f16fc00ee9d4f20dfe938f5ba9"
+      },
+      "state": "preparing",
+      "target_digest": "81a260b2628a69894304f95448cc9f76bfe1b61278eeb65bd172265f8cc9939c"
+    }
+  }
 }
