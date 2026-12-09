@@ -24,6 +24,30 @@
           "value": "这两个公式只用顶点数与次数即可求出路径图完全齐次对称范数的 $d$ 次幂。三角函数式使用路径图的谱角，整数求和式则给出该对称多项式值的整数性。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes n = 1 and d = 2. The one-vertex path gives zero, and the two-vertex path in degree two gives one. The full bilateral sum keeps endpoint contributions of its support.",
+        "correspondence": {
+          "conclusion": "The path spectrum’s CHS value equals the trigonometric expression and the full bilateral binomial expression, with the latter cast to the reals.",
+          "correspondence": "The degree-d coefficient of the spectral product is h_d and equals the standard exponential norm power by equations (4.1)–(4.3). Both sums preserve the original indices and summands. The target expresses the displayed equality chain as two equalities with the common CHS left side.",
+          "definitions": "The path uses consecutive vertices on Fin n. Its real Hermitian adjacency spectrum is evaluated in the complete homogeneous symmetric polynomial of degree d. The formulas use the real trigonometric sum and the zero-extended integer binomial sum.",
+          "hypotheses": "The same n ≥ 1 and even d ≥ 2 govern both identities. These constraints give n+1 > 0 and make d/2 exact.",
+          "reviewer": "site-review-OOGT2gxy28JJ-fEoZjNSVcWxwDfe76huPDUU5wA4yM4",
+          "scope": "The opening display of Remark 4.3 is the registered scope. The following finite truncation and the final conditional single-term formula are separate assertions. The broader path evaluation is also asked in Chávez et al. Problem 1 for d ≥ 4.",
+          "source_statement": "Bouthat, Chávez and Sheng, arXiv:2606.17356v1, §4.1, Remark 4.3, printed and PDF page 18, first displayed equality chain. The norm identification is given by equations (4.1)–(4.3) on page 17."
+        },
+        "dependencies": "The identification with the norm power follows from equations (4.1)–(4.3) in the fixed paper. The target itself uses Mathlib’s adjacency matrix, Hermitian spectrum, symmetric polynomials, real trigonometry, binomial coefficients and finite-support sums.",
+        "domains": "The vertex and degree parameters are natural numbers with the printed lower bounds. Graph vertices are in Fin n, the spectrum is real, and the bilateral summation and lower binomial indices are integers.",
+        "evidence": {
+          "audit_sha256": "4dba0389e75e12d452246034fa46c0c4a2d78d95a12eca22963a457e57643924",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3d12fecffd9816a6b9f5cd39e2bc315cd3159fb7890933680c50bea5f94b5019"
+        },
+        "nonvacuity": "Every n ≥ 1 has its path and every n admits all positive even d. At (n,d) = (2,2) the spectral value and both proposed expressions are one.",
+        "preparer": "site-publication-e384cb17c4da4a0bdfb4e016645c0f24ac7be8d8",
+        "reviewer": "site-review-OOGT2gxy28JJ-fEoZjNSVcWxwDfe76huPDUU5wA4yM4",
+        "source_sha256": "2065ec15873efbff6d60f7b92eb8031454e095f16fc00ee9d4f20dfe938f5ba9",
+        "target_digest": "81a260b2628a69894304f95448cc9f76bfe1b61278eeb65bd172265f8cc9939c"
+      },
       "source": {
         "authors": [
           "Ludovick Bouthat",
@@ -36,7 +60,7 @@
         "revision": "e384cb17c4da4a0bdfb4e016645c0f24ac7be8d8",
         "sha256": "2065ec15873efbff6d60f7b92eb8031454e095f16fc00ee9d4f20dfe938f5ba9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "81a260b2628a69894304f95448cc9f76bfe1b61278eeb65bd172265f8cc9939c"
     }
   }
