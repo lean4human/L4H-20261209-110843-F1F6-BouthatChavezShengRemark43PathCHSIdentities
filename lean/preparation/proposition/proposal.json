@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $P_n$ be the path graph on $n$ vertices, and let $\\lambda(P_n)$ be the list of eigenvalues of its adjacency matrix, counted with multiplicity. Write $h_d$ for the complete homogeneous symmetric polynomial of degree $d$. By equations (4.1)–(4.3), $h_d(\\lambda(P_n))=\\|P_n\\|_{X,d}^d$ for the standard exponential distribution $X$.",
+      "id": "path-spectrum-and-chs",
+      "lean_fragment": "def BouthatChavezShengRemark43.pathAdj (n : ℕ) : Matrix (Fin n) (Fin n) ℝ :=\n  Matrix.of (fun i j => if (i : ℕ) + 1 = j ∨ (j : ℕ) + 1 = i then 1 else 0)\n\ntheorem BouthatChavezShengRemark43.pathAdjHermitian (n : ℕ) :\n    (BouthatChavezShengRemark43.pathAdj n).IsHermitian := by\n  classical\n  simpa only [BouthatChavezShengRemark43.pathAdj, SimpleGraph.adjMatrix,\n    SimpleGraph.pathGraph_adj] using (SimpleGraph.pathGraph n).isHermitian_adjMatrix ℝ\n\n/-- The degree-d complete homogeneous symmetric polynomial at the path spectrum. -/\nnoncomputable def BouthatChavezShengRemark43.chs (n d : ℕ) : ℝ :=\n  MvPolynomial.eval (BouthatChavezShengRemark43.pathAdjHermitian n).eigenvalues\n    (MvPolynomial.hsymm (Fin n) ℝ d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do both equalities in Remark 4.3 hold for every $n\\ge 1$ and every even $d\\ge 2$?",
+      "id": "universal-range",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n d : ℕ, 1 ≤ n → 2 ≤ d → Even d →\n    BouthatChavezShengRemark43.chs n d = BouthatChavezShengRemark43.trigForm n d ∧\n      BouthatChavezShengRemark43.chs n d = (BouthatChavezShengRemark43.bilateralForm n d : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "h_d(\\lambda(P_n)) = \\frac{2^{n+d}}{n+1}\\sum_{k=1}^{n}(-1)^{k+1}\n    \\cos^{n-1+d}\\!\\left(\\frac{\\pi k}{n+1}\\right)\n    \\sin^2\\!\\left(\\frac{\\pi k}{n+1}\\right)",
+      "id": "trigonometric-identity",
+      "lean_fragment": "noncomputable def BouthatChavezShengRemark43.trigForm (n d : ℕ) : ℝ :=\n  (2 : ℝ) ^ (n + d) / (n + 1) * ∑ k ∈ Finset.Icc 1 n,\n    (-1 : ℝ) ^ (k + 1) * Real.cos (Real.pi * k / (n + 1)) ^ (n - 1 + d) *\n      Real.sin (Real.pi * k / (n + 1)) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $a\\ge 0$ integral, use $\\binom{a}{b}=0$ when the integer $b$ is outside $[0,a]$. Consequently only finitely many terms of the sum over all $j\\in\\mathbb Z$ are nonzero.",
+      "id": "binomial-convention-and-support",
+      "lean_fragment": "def BouthatChavezShengRemark43.binomZ (upper : ℕ) (lower : ℤ) : ℤ :=\n  if lower < 0 then 0 else (Nat.choose upper lower.toNat : ℤ)\n\n/-- The second expression in Remark 4.3, summed over its finite integer support. -/\nnoncomputable def BouthatChavezShengRemark43.bilateralForm (n d : ℕ) : ℤ :=\n  ∑ᶠ j : ℤ,\n    let lower := (n + 1 : ℤ) * j + (d / 2 : ℕ)\n    BouthatChavezShengRemark43.binomZ (n + d - 1) lower -\n      BouthatChavezShengRemark43.binomZ (n + d - 1) (lower - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "h_d(\\lambda(P_n)) = \\sum_{j\\in\\mathbb Z}\n    \\left[\\binom{n+d-1}{(n+1)j+d/2}\n          -\\binom{n+d-1}{(n+1)j+d/2-1}\\right].",
+      "id": "bilateral-identity",
+      "lean_fragment": "noncomputable def BouthatChavezShengRemark43.bilateralForm (n d : ℕ) : ℤ :=\n  ∑ᶠ j : ℤ,\n    let lower := (n + 1 : ℤ) * j + (d / 2 : ℕ)\n    BouthatChavezShengRemark43.binomZ (n + d - 1) lower -\n      BouthatChavezShengRemark43.binomZ (n + d - 1) (lower - 1)\n\n/-- The two displayed identities of Bouthat–Chávez–Sheng, Remark 4.3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n d : ℕ, 1 ≤ n → 2 ≤ d → Even d →\n    BouthatChavezShengRemark43.chs n d = BouthatChavezShengRemark43.trigForm n d ∧\n      BouthatChavezShengRemark43.chs n d = (BouthatChavezShengRemark43.bilateralForm n d : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e384cb17c4da4a0bdfb4e016645c0f24ac7be8d8",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states the trigonometric and full integer-indexed identities for the same path, every n ≥ 1 and every even d ≥ 2. The integer expression shows integrality of the CHS value in this range.",
+      "credit": "Ludovick Bouthat, Ángel Chávez and Sam Sheng pose both identities in Remark 4.3 of arXiv:2606.17356v1. TrureTuring records the later formal proof of the full pair in PathCHSNormBCSRemark43.result.",
+      "motivation": "Section 4.1 leaves the evaluation of the path CHS norm open after giving explicit expressions for other graph families. Remark 4.3 proposes two evaluations of its d-th power.",
+      "statement": "Let $P_n$ be the path graph on $n$ vertices, and let $\\lambda(P_n)$ be the list of eigenvalues of its adjacency matrix, counted with multiplicity. Write $h_d$ for the complete homogeneous symmetric polynomial of degree $d$. By equations (4.1)–(4.3), $h_d(\\lambda(P_n))=\\|P_n\\|_{X,d}^d$ for the standard exponential distribution $X$. Do both equalities in Remark 4.3 hold for every $n\\ge 1$ and every even $d\\ge 2$?\n\n$$\nh_d(\\lambda(P_n)) = \\frac{2^{n+d}}{n+1}\\sum_{k=1}^{n}(-1)^{k+1}\n    \\cos^{n-1+d}\\!\\left(\\frac{\\pi k}{n+1}\\right)\n    \\sin^2\\!\\left(\\frac{\\pi k}{n+1}\\right)\n$$\n\n$$\nh_d(\\lambda(P_n)) = \\sum_{j\\in\\mathbb Z}\n    \\left[\\binom{n+d-1}{(n+1)j+d/2}\n          -\\binom{n+d-1}{(n+1)j+d/2-1}\\right].\n$$",
+      "title": "Trigonometric and bilateral binomial formulas for the CHS norm power of a path (Bouthat–Chávez–Sheng, Remark 4.3)"
+    },
+    "zh": {
+      "contribution": "冻结命题对每个 n≥1 和偶数 d≥2，同时断言路径邻接谱的 d 次完全齐次对称多项式值等于三角和与全整数双边二项式和。后者也给出该值的整数性。",
+      "credit": "Ludovick Bouthat、Ángel Chávez 和 Sam Sheng 在 arXiv:2606.17356v1 的注记 4.3 提出两条等式。TrureTuring 的 PathCHSNormBCSRemark43.result 登记了后来对完整合取的形式化证明。",
+      "motivation": "论文第 4.1 节给出若干图族的完全齐次对称范数，并留下路径图的求值问题。注记 4.3 提出路径图范数的 d 次幂的两个求值式。",
+      "statement": "设 $P_n$ 为有 $n$ 个顶点的路径图，$\\lambda(P_n)$ 为其邻接矩阵按重数计的特征值列表，$h_d$ 为 $d$ 次完全齐次对称多项式。对服从标准指数分布的 $X$，由式 (4.1)–(4.3) 有 $h_d(\\lambda(P_n))=\\|P_n\\|_{X,d}^d$。对任意 $n\\ge 1$ 和任意偶数 $d\\ge 2$，注记 4.3 的以下两个等式是否都成立？\n\n$$\nh_d(\\lambda(P_n)) = \\frac{2^{n+d}}{n+1}\\sum_{k=1}^{n}(-1)^{k+1}\n    \\cos^{n-1+d}\\!\\left(\\frac{\\pi k}{n+1}\\right)\n    \\sin^2\\!\\left(\\frac{\\pi k}{n+1}\\right)\n$$\n\n$$\nh_d(\\lambda(P_n)) = \\sum_{j\\in\\mathbb Z}\n    \\left[\\binom{n+d-1}{(n+1)j+d/2}\n          -\\binom{n+d-1}{(n+1)j+d/2-1}\\right].\n$$",
+      "title": "路径图完全齐次对称范数幂的三角公式与双边二项式公式（Bouthat、Chávez 与 Sheng，注记 4.3）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-110843-F1F6-BouthatChavezShengRemark43PathCHSIdentities",
+  "review_scope": {
+    "boundary_cases": "The target includes n = 1 and d = 2. The one-vertex path gives zero, and the two-vertex path in degree two gives one. The full bilateral sum keeps endpoint contributions of its support.",
+    "correspondence": {
+      "conclusion": "The path spectrum’s CHS value equals the trigonometric expression and the full bilateral binomial expression, with the latter cast to the reals.",
+      "correspondence": "The degree-d coefficient of the spectral product is h_d and equals the standard exponential norm power by equations (4.1)–(4.3). Both sums preserve the original indices and summands. The target expresses the displayed equality chain as two equalities with the common CHS left side.",
+      "definitions": "The path uses consecutive vertices on Fin n. Its real Hermitian adjacency spectrum is evaluated in the complete homogeneous symmetric polynomial of degree d. The formulas use the real trigonometric sum and the zero-extended integer binomial sum.",
+      "hypotheses": "The same n ≥ 1 and even d ≥ 2 govern both identities. These constraints give n+1 > 0 and make d/2 exact.",
+      "reviewer": "site-review-OOGT2gxy28JJ-fEoZjNSVcWxwDfe76huPDUU5wA4yM4",
+      "scope": "The opening display of Remark 4.3 is the registered scope. The following finite truncation and the final conditional single-term formula are separate assertions. The broader path evaluation is also asked in Chávez et al. Problem 1 for d ≥ 4.",
+      "source_statement": "Bouthat, Chávez and Sheng, arXiv:2606.17356v1, §4.1, Remark 4.3, printed and PDF page 18, first displayed equality chain. The norm identification is given by equations (4.1)–(4.3) on page 17."
+    },
+    "dependencies": "The identification with the norm power follows from equations (4.1)–(4.3) in the fixed paper. The target itself uses Mathlib’s adjacency matrix, Hermitian spectrum, symmetric polynomials, real trigonometry, binomial coefficients and finite-support sums.",
+    "domains": "The vertex and degree parameters are natural numbers with the printed lower bounds. Graph vertices are in Fin n, the spectrum is real, and the bilateral summation and lower binomial indices are integers.",
+    "nonvacuity": "Every n ≥ 1 has its path and every n admits all positive even d. At (n,d) = (2,2) the spectral value and both proposed expressions are one.",
+    "preparer": "site-publication-e384cb17c4da4a0bdfb4e016645c0f24ac7be8d8",
+    "reviewer": "site-review-OOGT2gxy28JJ-fEoZjNSVcWxwDfe76huPDUU5wA4yM4",
+    "source_sha256": "2065ec15873efbff6d60f7b92eb8031454e095f16fc00ee9d4f20dfe938f5ba9",
+    "target_digest": "81a260b2628a69894304f95448cc9f76bfe1b61278eeb65bd172265f8cc9939c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ludovick Bouthat",
+      "Ángel Chávez",
+      "Sam Sheng"
+    ],
+    "locator": "§4.1, Remark 4.3, printed and PDF p. 18, the first display after “appears to hold for all n ≥ 1 and all even d ≥ 2”: the first line is the trigonometric sum and the second line is the sum over all integers. The identification with h_d is in equations (4.1)–(4.3), p. 17.",
+    "path": "README.md",
+    "prior_credit": "Bouthat, Chávez, and Sheng posed the two identities in Remark 4.3. TrureTuring's PathCHSNormBCSRemark43.result, recorded as Blueprint Theorem 1.4, proves the trigonometric identity through partial fractions at the Chebyshev nodes and the bilateral identity by pairing integer indices to recover the finite binomial expression of PathCHSNormClosedForm.chs_formula. Both identities hold throughout the stated range, including degree two.",
+    "revision": "e384cb17c4da4a0bdfb4e016645c0f24ac7be8d8",
+    "sha256": "2065ec15873efbff6d60f7b92eb8031454e095f16fc00ee9d4f20dfe938f5ba9"
+  },
+  "source_digest": "2065ec15873efbff6d60f7b92eb8031454e095f16fc00ee9d4f20dfe938f5ba9",
+  "sources": {
+    "README.md": {
+      "sha256": "2065ec15873efbff6d60f7b92eb8031454e095f16fc00ee9d4f20dfe938f5ba9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Finprod\nimport Mathlib.Analysis.Matrix.Spectrum\nimport Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic\nimport Mathlib.Combinatorics.SimpleGraph.Hasse\nimport Mathlib.Combinatorics.SimpleGraph.LapMatrix\nimport Mathlib.Data.Nat.Choose.Basic\nimport Mathlib.RingTheory.MvPolynomial.Symmetric.Defs\n\nopen scoped BigOperators\n\n/-- The real adjacency matrix of the path on n vertices. -/\ndef BouthatChavezShengRemark43.pathAdj (n : ℕ) : Matrix (Fin n) (Fin n) ℝ :=\n  Matrix.of (fun i j => if (i : ℕ) + 1 = j ∨ (j : ℕ) + 1 = i then 1 else 0)\n\ntheorem BouthatChavezShengRemark43.pathAdjHermitian (n : ℕ) :\n    (BouthatChavezShengRemark43.pathAdj n).IsHermitian := by\n  classical\n  simpa only [BouthatChavezShengRemark43.pathAdj, SimpleGraph.adjMatrix,\n    SimpleGraph.pathGraph_adj] using (SimpleGraph.pathGraph n).isHermitian_adjMatrix ℝ\n\n/-- The degree-d complete homogeneous symmetric polynomial at the path spectrum. -/\nnoncomputable def BouthatChavezShengRemark43.chs (n d : ℕ) : ℝ :=\n  MvPolynomial.eval (BouthatChavezShengRemark43.pathAdjHermitian n).eigenvalues\n    (MvPolynomial.hsymm (Fin n) ℝ d)\n\n/-- The first expression in Remark 4.3. -/\nnoncomputable def BouthatChavezShengRemark43.trigForm (n d : ℕ) : ℝ :=\n  (2 : ℝ) ^ (n + d) / (n + 1) * ∑ k ∈ Finset.Icc 1 n,\n    (-1 : ℝ) ^ (k + 1) * Real.cos (Real.pi * k / (n + 1)) ^ (n - 1 + d) *\n      Real.sin (Real.pi * k / (n + 1)) ^ 2\n\n/-- The binomial coefficient extended by zero outside the range of lower indices. -/\ndef BouthatChavezShengRemark43.binomZ (upper : ℕ) (lower : ℤ) : ℤ :=\n  if lower < 0 then 0 else (Nat.choose upper lower.toNat : ℤ)\n\n/-- The second expression in Remark 4.3, summed over its finite integer support. -/\nnoncomputable def BouthatChavezShengRemark43.bilateralForm (n d : ℕ) : ℤ :=\n  ∑ᶠ j : ℤ,\n    let lower := (n + 1 : ℤ) * j + (d / 2 : ℕ)\n    BouthatChavezShengRemark43.binomZ (n + d - 1) lower -\n      BouthatChavezShengRemark43.binomZ (n + d - 1) (lower - 1)\n\n/-- The two displayed identities of Bouthat–Chávez–Sheng, Remark 4.3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n d : ℕ, 1 ≤ n → 2 ≤ d → Even d →\n    BouthatChavezShengRemark43.chs n d = BouthatChavezShengRemark43.trigForm n d ∧\n      BouthatChavezShengRemark43.chs n d = (BouthatChavezShengRemark43.bilateralForm n d : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "81a260b2628a69894304f95448cc9f76bfe1b61278eeb65bd172265f8cc9939c"
+  },
+  "target_id": "proposition"
+}
