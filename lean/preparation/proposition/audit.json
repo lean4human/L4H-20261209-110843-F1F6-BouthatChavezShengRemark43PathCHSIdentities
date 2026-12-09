@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1 the path adjacency matrix is zero and its only eigenvalue is zero. Positive degree gives a CHS value of zero. The argument is independent of spectral ordering.",
+      "clause": "path-spectrum-and-chs",
+      "conclusion": "Equations (4.1) and (4.2) identify the two coefficients of the same product. In (4.3) the resulting h_d is the real scalar on the left in both equalities.",
+      "definitions": "The entries on Fin n are one exactly at consecutive vertices and zero elsewhere. The Hermitian eigenvalue vector includes multiplicities. MvPolynomial.hsymm sums each degree-d monomial once.",
+      "dependencies": "The norm interpretation uses equations (4.1)–(4.3). The Lean value uses the Mathlib path adjacency, real Hermitian spectrum and homogeneous symmetric polynomial definitions.",
+      "hypotheses": "The identity of the norm power and the spectral value uses the standard exponential law and even degree. The consecutive-vertex matrix exists for each n in the stated range.",
+      "nonvacuity": "At n = 2 the adjacency eigenvalues are 1 and −1. Their complete homogeneous polynomial has value one at every even degree, giving a nonzero family of instances.",
+      "quantifiers": "For each permitted n and d, the same path spectrum and homogeneous symmetric polynomial evaluation define the common left side of both equalities.",
+      "scope_and_credit": "Section 4.1 of Bouthat, Chávez and Sheng supplies the norm identification. Its application to the path makes the left side of their first Remark 4.3 display precise.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both n = 1 and d = 2 are admitted, including simultaneously. The original bounds exclude n = 0 and degrees zero and one.",
+      "clause": "universal-range",
+      "conclusion": "For each admissible pair both formula equalities must hold for the same CHS value. By symmetry and transitivity this conjunction is equivalent to the displayed equality chain.",
+      "definitions": "The size n counts vertices and d is the degree. Their lower bounds imply that the natural number representation includes exactly the admissible integer values.",
+      "dependencies": "Natural number bounds and Even implement the range verbatim. The proof target uses ordinary equality and conjunction without any external result as a premise.",
+      "hypotheses": "The premises are 1 ≤ n, 2 ≤ d and Even d. Each is explicit in the opening sentence of Remark 4.3.",
+      "nonvacuity": "The pair n = 2 and d = 2 meets every premise, and its CHS value is one. The domain also contains arbitrary n with arbitrarily large even degrees.",
+      "quantifiers": "The universal binders quantify n and d before either equality is required. The implications in the target give the same common range to both conjuncts.",
+      "scope_and_credit": "The original universal range is due to Bouthat, Chávez and Sheng. The entire range is present, including the degree-two cases beyond the scope of Chávez et al. Problem 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 1, k = 1 is included and the cosine at π/2 vanishes with exponent d ≥ 2. For n = 2 and d = 2 the two terms give the value one.",
+      "clause": "trigonometric-identity",
+      "conclusion": "The first conjunct equates the spectral CHS value to the displayed real trigonometric sum, with all factors, powers and signs carried over.",
+      "definitions": "The prefactor is 2 raised to n+d divided by n+1. At the real angle πk/(n+1) the cosine has exponent n−1+d and the sine is squared. The sign is (−1) to the k+1 power.",
+      "dependencies": "The formal expression uses Mathlib real sine and cosine, natural powers and the closed finite interval Finset.Icc. The source is the first line of the Remark 4.3 display.",
+      "hypotheses": "Under n ≥ 1, n+1 is a nonzero real denominator and natural subtraction in n−1+d agrees with the paper exponent. The target retains the source assumptions on d.",
+      "nonvacuity": "When n ≥ 1 the sum has exactly n terms. For n = 2 and d = 2 each signed term before the prefactor is 3/32, so the equality has a nonzero instance.",
+      "quantifiers": "This equality is the first conjunct for every admissible n and d. The summation is over each natural k from one through n inclusive.",
+      "scope_and_credit": "Bouthat, Chávez and Sheng propose this identity in Remark 4.3. The later TrureTuring proof uses partial fractions at Chebyshev nodes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At r = 0 the first binomial is one and the second vanishes. At r = L+1 the first vanishes and the second is one, so either endpoint can matter.",
+      "clause": "binomial-convention-and-support",
+      "conclusion": "Finite support justifies using finsum over the entire integer domain. The definition captures the paper’s infinite-index notation and its stated finite support.",
+      "definitions": "For a negative lower index binomZ returns zero. Otherwise toNat preserves the index and Nat.choose is zero above the upper index. The difference is taken in the integers.",
+      "dependencies": "The support argument uses the zero-outside-range rule for Nat.choose and positivity of n+1. The Mathlib finsum handles the integer sum once the support is finite.",
+      "hypotheses": "For L = n+d−1 and r = (n+1)j+d/2, a nonzero summand requires 0 ≤ r ≤ L+1. The positive slope n+1 thereby bounds j on both sides.",
+      "nonvacuity": "For n = 1 and d = 4 the term at j = −1 has r = 0 and contributes one. Summation over the full support includes this term and gives zero.",
+      "quantifiers": "Each binomial takes a natural upper index and an arbitrary integer lower index. The summand ranges over every integer j for each allowed n and d.",
+      "scope_and_credit": "The paper observes finite support after the initial display. Its following proposed numerical bounds form a separate assertion. The frozen sum uses the full integer domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 2 and d = 2, the terms at j = 0 and j = 1 contribute two and minus one, respectively. This includes the minimum admitted degree.",
+      "clause": "bilateral-identity",
+      "conclusion": "The second conjunct sets the same real CHS value equal to the cast of the full integer sum. This is equivalent to identifying the sum with the middle expression in the paper’s chain once the first conjunct holds.",
+      "definitions": "Both terms have upper index n+d−1. The first lower index is (n+1)j+d/2 and the second is one less. The signed sum is formed in ℤ and then cast to ℝ.",
+      "dependencies": "This clause uses the integer binomial convention, the finite-support argument and the standard cast into ℝ. The pairing in the TrureTuring proof recovers a finite second difference.",
+      "hypotheses": "Even d makes the natural number quotient d/2 the exact half. The positive lower bounds ensure n+d−1 is the ordinary upper index in the printed expression.",
+      "nonvacuity": "The j = −1 contribution at n = 1 and d = 4 and the j = 1 contribution at n = 2 and d = 2 show that the all-integer range affects actual instances.",
+      "quantifiers": "For every allowed n and d, the second conjunct uses a sum over all integer j, including negative indices and j = 0.",
+      "scope_and_credit": "Bouthat, Chávez and Sheng pose the full bilateral expression in the first display. The later claimed truncation and the single-term formula have separate assertions on the same page.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3d12fecffd9816a6b9f5cd39e2bc315cd3159fb7890933680c50bea5f94b5019",
+  "repository": "lean4human/L4H-20261209-110843-F1F6-BouthatChavezShengRemark43PathCHSIdentities",
+  "reviewer_operation": "site-review-OOGT2gxy28JJ-fEoZjNSVcWxwDfe76huPDUU5wA4yM4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed paper’s page 17 defines h_d as the complete homogeneous symmetric polynomial and identifies its evaluation on the adjacency spectrum with the standard exponential graph norm raised to d. Page 18 introduces the first display of Remark 4.3 as unproved for every n ≥ 1 and even d ≥ 2. The frozen manuscript and Lean agree on the path spectrum, range, trigonometric factors, zero-extended binomials and full bilateral sum. Replacing the equality chain with two equalities to the common left side preserves the complete first display. For the second sum, r = (n+1)j+d/2 lies in 0 ≤ r ≤ n+d at every nonzero term, so the support is finite. The subsequent finite bounds and conditional formula are distinct assertions, with the former failing at (1,4) and the latter at (2,6). The source review covers the exact frozen proposition.",
+  "source_digest": "2065ec15873efbff6d60f7b92eb8031454e095f16fc00ee9d4f20dfe938f5ba9",
+  "target_id": "proposition"
+}
